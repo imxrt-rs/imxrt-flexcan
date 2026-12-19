@@ -1,0 +1,45 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [ main, trying ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - run: rustup toolchain install stable --no-self-update --profile minimal
+    - name: Check formatting
+      run: cargo fmt --all --check
+
+  clippy:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        chip: [imxrt1062, imxrt1061]
+    steps:
+    - uses: actions/checkout@v7
+    - run: rustup toolchain install stable --no-self-update --profile minimal --target thumbv7em-none-eabihf
+    - name: Lint the package with supported chips
+      run: cargo check --features=imxrt-ral/${{ matrix.chip }} --target=host-tuple --target=thumbv7em-none-eabihf
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - run: rustup toolchain install stable --no-self-update --profile minimal
+    - name: Run tests on the host
+      run: cargo test --features=imxrt-ral/imxrt1062
+
+  docs:
+    runs-on: ubuntu-latest
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+    - uses: actions/checkout@v7
+    - run: rustup toolchain install stable --no-self-update --profile minimal
+    - name: Check documentation
+      run: cargo rustdoc --features=imxrt-ral/imxrt1062

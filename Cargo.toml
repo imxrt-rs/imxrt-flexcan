@@ -1,0 +1,22 @@
+[package]
+name = "imxrt-flexcan"
+version = "0.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "CAN driver for NXP's i.MX RT MCUs"
+repository = "https://github.com/imxrt-rs/imxrt-flexcan"
+readme = "README.md"
+keywords = ["imxrt", "nxp", "can"]
+categories = [
+    "embedded",
+    "hardware-support",
+    "no-std",
+]
+
+[dependencies]
+embedded-can = "0.4.1"
+imxrt-ral = "0.6"
+
+[package.metadata.docs.rs]
+default-target = "thumbv7em-none-eabihf"
+features = ["imxrt-ral/imxrt1062"]
